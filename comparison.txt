@@ -1,0 +1,11 @@
+Comparison of Classical Model and ANN
+
+How prediction differs between the classical model and ANN
+Based on our experiment, Logistic Regression makes predictions in a more direct and simple way. It takes the input features, multiplies them by learned weights, adds a bias, and gives a score for each class. After that, the scores are changed into probabilities using softmax. The class with the highest probability becomes the final prediction.
+
+For the ANN results, the prediction process is more layered. The input features first go into the hidden layer, where the network computes weighted sums and applies an activation function. Then those hidden outputs are passed to the output layer, which again computes scores for each class. These final scores are converted into probabilities, and the class with the highest probability is selected.
+
+Which model is easier to interpret and why
+Logistic Regression is easier to interpret. This is because we can more clearly see how each input feature affects the final score through its weights and bias. The steps are shorter and easier to explain, especially when showing the weighted sums and probabilities.
+
+In contrast, the ANN is harder to interpret because it has more internal steps. The prediction depends on hidden neurons, activation outputs, and many weights across layers. Even though the ANN can learn more complex patterns, its decision-making process is not as easy to follow as Logistic Regression.

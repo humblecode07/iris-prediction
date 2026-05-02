@@ -1,0 +1,94 @@
+ML Prediction Report
+
+Summary
+-------
+This project trained a Logistic Regression model to classify Iris flowers into three species: setosa, versicolor, and virginica. The model uses the four flower measurements as input and predicts the most likely class by computing a score for each species, then converting those scores into probabilities.
+
+Dataset and Preprocessing
+-------------------------
+- Dataset: Iris dataset from scikit-learn
+- Features: sepal length, sepal width, petal length, petal width
+- Classes: setosa, versicolor, virginica
+- Train/test split: 80% training, 20% testing
+- Split settings: `random_state=42`, `stratify=y`
+- Preprocessing: standardization with `StandardScaler`
+
+Model Details
+-------------
+- Algorithm: multinomial Logistic Regression
+- Maximum iterations: 200
+- Random state: 42
+- Output: one score per class, followed by softmax probabilities
+
+Training and Performance
+------------------------
+- Training accuracy: 0.9583
+- Test accuracy on unseen data: 0.9333 (93.33%)
+
+The model performs well on the Iris dataset and generalizes well to the held-out test set, although its test accuracy is slightly lower than the ANN in this project.
+
+How Logistic Regression Makes a Prediction
+------------------------------------------
+For each class, the model:
+
+1. Takes the standardized input features.
+2. Multiplies each feature by a learned weight.
+3. Adds a bias term to get a class score (also called a logit).
+4. Applies softmax to convert the three scores into probabilities.
+5. Chooses the class with the highest probability.
+
+Learned Parameters
+------------------
+Class scores are based on these learned coefficients and intercepts:
+
+- setosa weights: [-1.0889,  1.0242, -1.7991, -1.6862], intercept: -0.3056
+- versicolor weights: [ 0.5363, -0.3605, -0.2041, -0.8080], intercept:  1.9086
+- virginica weights: [ 0.5526, -0.6637,  2.0031,  2.4942], intercept: -1.6030
+
+These values show how each standardized feature pushes the score for a class up or down.
+
+Prediction Example
+------------------
+For one standardized test sample:
+
+- Original input: [4.4, 3.0, 1.3, 0.2]
+- Scaled input: [-1.7216, -0.1082, -1.4025, -1.3233]
+- Class scores (logits): [6.2128, 2.3796, -8.5924]
+- Softmax probabilities: [0.9788, 0.0212, 0.0000]
+
+Prediction: class = setosa, because it has the highest score and the highest probability. The actual class was also setosa, so this prediction was correct.
+
+Sample Predictions
+------------------
+1) Input: [4.4, 3.0, 1.3, 0.2]
+   - Scaled input: [-1.7216, -0.1082, -1.4025, -1.3233]
+   - Scores: [6.2128, 2.3796, -8.5924]
+   - Probabilities: [0.9788, 0.0212, 0.0000]
+   - Predicted class: setosa
+   - Actual class: setosa
+
+2) Input: [6.1, 3.0, 4.9, 1.8]
+   - Scaled input: [0.3085, -0.1082, 0.6416, 0.7834]
+   - Scores: [-3.2277, 1.3491, 1.8786]
+   - Probabilities: [0.0038, 0.3692, 0.6270]
+   - Predicted class: virginica
+   - Actual class: virginica
+
+3) Input: [4.9, 2.4, 3.3, 1.0]
+   - Scaled input: [-1.1245, -1.4515, -0.2669, -0.2699]
+   - Scores: [0.3675, 2.1013, -2.4688]
+   - Probabilities: [0.1488, 0.8425, 0.0087]
+   - Predicted class: versicolor
+   - Actual class: versicolor
+
+These examples show correct predictions across all three Iris classes.
+
+Interpretation and Notes
+------------------------
+Logistic Regression is easier to interpret than an ANN because its prediction path is short and direct. Each class score comes from a weighted combination of the input features plus a bias term. This makes it easier to explain why the model prefers one class over another.
+
+However, Logistic Regression is still a linear model. It may be less flexible than an ANN when the relationship between inputs and outputs becomes more complex.
+
+Conclusion
+----------
+The Logistic Regression model achieved 93.33% test accuracy on the Iris dataset after simple feature standardization. Its predictions are straightforward to explain through scaled inputs, learned weights, class scores, and softmax probabilities, making it a strong baseline model for this classification task.
